@@ -1,4 +1,4 @@
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { styles } from './ExercisesListScreen.styles';
 import type { Exercise, SetEntry } from '../app/ExercisesListScreen.types';
@@ -11,6 +11,7 @@ type ExerciseCardProps = {
   expanded: boolean;
   displaySets: SetEntry[];
   completed?: boolean;
+  disablePress?: boolean;
   onToggle: () => void;
   onStart: () => void;
 };
@@ -26,13 +27,26 @@ export default function ExerciseCard({
   expanded,
   displaySets,
   completed = false,
+  disablePress = false,
   onToggle,
   onStart,
 }: ExerciseCardProps) {
+  const handlePress = () => {
+    if (disablePress) return;
+    if (mode === 'view') {
+      onToggle();
+    } else {
+      onStart();
+    }
+  };
+
   return (
     <View style={styles.card}>
-      <TouchableOpacity
-        onPress={mode === 'view' ? onToggle : onStart}
+      <Pressable
+        onPress={handlePress}
+        disabled={disablePress}
+        delayPressIn={150}
+        pressRetentionOffset={{ top: 2, bottom: 2, left: 2, right: 2 }}
         accessibilityRole="button"
         accessibilityLabel={mode === 'view' ? 'Toggle exercise details' : 'Start exercise workout'}>
         <View style={styles.cardHeader}>
@@ -62,7 +76,7 @@ export default function ExerciseCard({
             {exercise.target_reps} reps @ RPE {exercise.target_rpe}
           </Text>
         </View>
-      </TouchableOpacity>
+      </Pressable>
 
       {mode === 'view' && expanded && (
         <View style={styles.setList}>

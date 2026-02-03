@@ -5,7 +5,6 @@ import {
   TouchableWithoutFeedback,
   Keyboard,
   TouchableOpacity,
-  Modal,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useMemo, useState } from 'react';
@@ -13,28 +12,28 @@ import data from '../data/data.json';
 import { styles } from '../components/ExercisesListScreen.styles';
 import ExerciseCard from '../components/ExerciseCard';
 import type { Exercise, ProgramData, SetEntry, Workout } from './ExercisesListScreen.types';
-import { Ionicons } from '@expo/vector-icons';
+import { useWorkoutStore } from './store/useWorkoutStore';
+import EndWorkoutModal from '../components/EndWorkoutModal';
+import DaySelector from '../components/DaySelector';
+import RestDayCard from '../components/RestDayCard';
 
 type ExercisesListScreenProps = {
   onStartExercise?: (exercise: Exercise, id: string) => void;
-  workoutStarted: boolean;
-  completedExerciseIds: Set<string>;
-  onStartWorkout: () => void;
-  onEndWorkout: () => void;
 };
 
 const program = data as ProgramData;
 
 export default function ExercisesListScreen({
   onStartExercise,
-  workoutStarted,
-  completedExerciseIds,
-  onStartWorkout,
-  onEndWorkout,
 }: ExercisesListScreenProps) {
+  const workoutStarted = useWorkoutStore((state) => state.workoutStarted);
+  const completedExerciseIds = useWorkoutStore((state) => state.completedExerciseIds);
+  const startWorkout = useWorkoutStore((state) => state.startWorkout);
+  const endWorkout = useWorkoutStore((state) => state.endWorkout);
   const [selectedWorkoutIndex, setSelectedWorkoutIndex] = useState(0);
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
   const [showEndModal, setShowEndModal] = useState(false);
+  const [isScrolling, setIsScrolling] = useState(false);
 
   const workouts = program.workouts ?? [];
 
@@ -65,11 +64,12 @@ export default function ExercisesListScreen({
   const selectedWorkout = workouts[activeIndex];
   const isRestDay = (selectedWorkout?.exercises?.length ?? 0) === 0;
   const ctaText = isRestDay ? 'REST DAY — RECOVER & RECHARGE' : 'START WORKOUT';
+  const completedSet = useMemo(() => new Set(completedExerciseIds), [completedExerciseIds]);
   const totalExercises = selectedWorkout?.exercises?.length ?? 0;
   const completedCount = selectedWorkout
     ? selectedWorkout.exercises.reduce((acc, _exercise, index) => {
         const id = `${activeIndex}-${index}`;
-        return completedExerciseIds.has(id) ? acc + 1 : acc;
+        return completedSet.has(id) ? acc + 1 : acc;
       }, 0)
     : 0;
   const hasIncomplete = completedCount < totalExercises;
@@ -92,143 +92,121 @@ export default function ExercisesListScreen({
 
   const handleEndWorkout = () => {
     if (isRestDay || totalExercises === 0) {
-      onEndWorkout();
+      endWorkout();
       return;
     }
     if (hasIncomplete) {
       setShowEndModal(true);
       return;
     }
-    onEndWorkout();
+    endWorkout();
   };
 
   return (
     <SafeAreaView style={styles.container}>
       <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
         <View style={{ flex: 1 }}>
-          <ScrollView
-            contentContainerStyle={styles.scrollContent}
-            showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="handled">
+          <View style={[styles.scrollContent, { flex: 1 }]}>
             <View style={styles.header}>
               <Text style={styles.title}>{program.program_name}</Text>
               <Text style={styles.subtitle}>{program.schedule_overview}</Text>
             </View>
             {!workoutStarted && workouts.length > 0 && (
-              <View style={styles.daySelector}>
-                <TouchableOpacity
-                  style={[styles.dayNavButton, activeIndex === 0 && styles.dayNavButtonDisabled]}
-                  onPress={() => setSelectedWorkoutIndex((prev) => Math.max(0, prev - 1))}
-                  disabled={activeIndex === 0}
-                  accessibilityRole="button"
-                  accessibilityLabel="Previous workout day">
-                  <Ionicons name="chevron-back" size={16} color="#9ca3af" />
-                </TouchableOpacity>
-                <View style={styles.dayCenter}>
-                  <Text style={styles.dayTitle}>{selectedWorkout?.day ?? '—'}</Text>
-                  <Text style={styles.daySubtitle}>{selectedWorkout?.type ?? ''}</Text>
-                </View>
-                <TouchableOpacity
-                  style={[
-                    styles.dayNavButton,
-                    activeIndex === workouts.length - 1 && styles.dayNavButtonDisabled,
-                  ]}
-                  onPress={() =>
-                    setSelectedWorkoutIndex((prev) => Math.min(workouts.length - 1, prev + 1))
-                  }
-                  disabled={activeIndex === workouts.length - 1}
-                  accessibilityRole="button"
-                  accessibilityLabel="Next workout day">
-                  <Ionicons name="chevron-forward" size={16} color="#9ca3af" />
-                </TouchableOpacity>
-              </View>
+              <DaySelector
+                dayLabel={selectedWorkout?.day ?? '—'}
+                subtitle={selectedWorkout?.type ?? ''}
+                canGoPrev={activeIndex > 0}
+                canGoNext={activeIndex < workouts.length - 1}
+                onPrev={() => setSelectedWorkoutIndex((prev) => Math.max(0, prev - 1))}
+                onNext={() =>
+                  setSelectedWorkoutIndex((prev) => Math.min(workouts.length - 1, prev + 1))
+                }
+              />
             )}
 
             {!workoutStarted ? (
               <>
                 <Text style={styles.modeHint}>{viewHint}</Text>
                 {selectedWorkout ? (
-                  <View>
+                  <>
                     <View style={styles.sectionHeader}>
                       <Text style={styles.sectionTitle}>{selectedWorkout.day.toUpperCase()}</Text>
                       <Text style={styles.sectionSubtitle}>{selectedWorkout.type}</Text>
                     </View>
-                    {isRestDay ? (
-                      <View style={styles.restCard}>
-                        <Text style={styles.restTitle}>Rest day</Text>
-                        <Text style={styles.restBody}>
-                          Take it easy today. Light walk, mobility, and sleep = gains.
-                        </Text>
-                      </View>
-                    ) : (
-                      selectedWorkout.exercises.map((exercise, exerciseIndex) => {
-                        const id = `${activeIndex}-${exerciseIndex}`;
-                        return (
-                          <ExerciseCard
-                            key={id}
-                            exercise={exercise}
-                            mode="view"
-                            expanded={expandedIds.has(id)}
-                            displaySets={setsCache.get(`${activeIndex}-${exerciseIndex}`) ?? []}
-                            onToggle={() => toggleExpanded(id)}
-                            onStart={() => handleStartExercise(exercise, id)}
-                          />
-                        );
-                      })
-                    )}
-                  </View>
+                    <ScrollView
+                      showsVerticalScrollIndicator={false}
+                      keyboardShouldPersistTaps="handled"
+                      style={styles.exerciseList}
+                      contentContainerStyle={styles.exerciseListContent}
+                      onScrollBeginDrag={() => setIsScrolling(true)}
+                      onScrollEndDrag={() => setIsScrolling(false)}
+                      onMomentumScrollEnd={() => setIsScrolling(false)}>
+                      {isRestDay ? (
+                        <RestDayCard message="Take it easy today. Light walk, mobility, and sleep = gains." />
+                      ) : (
+                        selectedWorkout.exercises.map((exercise, exerciseIndex) => {
+                          const id = `${activeIndex}-${exerciseIndex}`;
+                          return (
+                            <ExerciseCard
+                              key={id}
+                              exercise={exercise}
+                              mode="view"
+                              expanded={expandedIds.has(id)}
+                              displaySets={setsCache.get(`${activeIndex}-${exerciseIndex}`) ?? []}
+                              disablePress={isScrolling}
+                              onToggle={() => toggleExpanded(id)}
+                              onStart={() => handleStartExercise(exercise, id)}
+                            />
+                          );
+                        })
+                      )}
+                    </ScrollView>
+                  </>
                 ) : null}
-                <View style={styles.bottomCtaSpacer} />
               </>
             ) : (
               <>
                 {selectedWorkout ? (
-                  <View>
-                    <View style={styles.summaryCard}>
-                      <Text style={styles.summaryTitle}>Workout progress</Text>
-                      <Text style={styles.summaryText}>
-                        {completedCount}/{totalExercises} exercises completed
-                      </Text>
-                    </View>
-                    <View style={styles.sectionHeader}>
-                      <Text style={styles.sectionTitle}>{selectedWorkout.day.toUpperCase()}</Text>
-                      <Text style={styles.sectionSubtitle}>{selectedWorkout.type}</Text>
-                    </View>
-                    {isRestDay ? (
-                      <View style={styles.restCard}>
-                        <Text style={styles.restTitle}>Rest day</Text>
-                        <Text style={styles.restBody}>
-                          Recovery is part of the plan. You’re still training.
-                        </Text>
-                      </View>
-                    ) : (
-                      selectedWorkout.exercises.map((exercise, exerciseIndex) => {
-                        const id = `${activeIndex}-${exerciseIndex}`;
-                        return (
-                          <ExerciseCard
-                            key={id}
-                            exercise={exercise}
-                            mode="workout"
-                            expanded={false}
-                            displaySets={[]}
-                            completed={completedExerciseIds.has(id)}
-                            onToggle={() => undefined}
-                            onStart={() => handleStartExercise(exercise, id)}
-                          />
-                        );
-                      })
-                    )}
-                  </View>
+                  <>
+                    <ScrollView
+                      showsVerticalScrollIndicator={false}
+                      keyboardShouldPersistTaps="handled"
+                      style={styles.exerciseList}
+                      contentContainerStyle={styles.exerciseListContent}
+                      onScrollBeginDrag={() => setIsScrolling(true)}
+                      onScrollEndDrag={() => setIsScrolling(false)}
+                      onMomentumScrollEnd={() => setIsScrolling(false)}>
+                      {isRestDay ? (
+                        <RestDayCard message="Recovery is part of the plan. You’re still training." />
+                      ) : (
+                        selectedWorkout.exercises.map((exercise, exerciseIndex) => {
+                          const id = `${activeIndex}-${exerciseIndex}`;
+                          return (
+                            <ExerciseCard
+                              key={id}
+                              exercise={exercise}
+                              mode="workout"
+                              expanded={false}
+                              displaySets={[]}
+                              completed={completedSet.has(id)}
+                              disablePress={isScrolling}
+                              onToggle={() => undefined}
+                              onStart={() => handleStartExercise(exercise, id)}
+                            />
+                          );
+                        })
+                      )}
+                    </ScrollView>
+                  </>
                 ) : null}
-                <View style={styles.bottomCtaSpacer} />
               </>
             )}
-          </ScrollView>
+          </View>
           {!workoutStarted ? (
             <View style={styles.bottomCta}>
               <TouchableOpacity
                 style={[styles.bottomCtaButton, isRestDay && styles.bottomCtaButtonDisabled]}
-                onPress={isRestDay ? undefined : onStartWorkout}
+                onPress={isRestDay ? undefined : startWorkout}
                 disabled={isRestDay}
                 accessibilityRole="button"
                 accessibilityLabel="Start workout">
@@ -252,39 +230,14 @@ export default function ExercisesListScreen({
           )}
         </View>
       </TouchableWithoutFeedback>
-      <Modal
+      <EndWorkoutModal
         visible={showEndModal}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setShowEndModal(false)}>
-        <TouchableWithoutFeedback onPress={() => setShowEndModal(false)}>
-          <View style={styles.modalBackdrop}>
-            <TouchableWithoutFeedback>
-              <View style={styles.modalCard}>
-                <Text style={styles.modalTitle}>End workout?</Text>
-                <Text style={styles.modalBody}>
-                  You still have incomplete exercises. End anyway?
-                </Text>
-                <View style={styles.modalActions}>
-                  <TouchableOpacity
-                    style={styles.modalButton}
-                    onPress={() => setShowEndModal(false)}>
-                    <Text style={styles.modalButtonText}>Keep Going</Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    style={[styles.modalButton, styles.modalButtonDanger]}
-                    onPress={() => {
-                      setShowEndModal(false);
-                      onEndWorkout();
-                    }}>
-                    <Text style={styles.modalButtonTextDanger}>End Workout</Text>
-                  </TouchableOpacity>
-                </View>
-              </View>
-            </TouchableWithoutFeedback>
-          </View>
-        </TouchableWithoutFeedback>
-      </Modal>
+        onClose={() => setShowEndModal(false)}
+        onConfirm={() => {
+          setShowEndModal(false);
+          endWorkout();
+        }}
+      />
     </SafeAreaView>
   );
 }

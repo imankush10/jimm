@@ -9,6 +9,12 @@ export const styles = StyleSheet.create({
     padding: 20,
     paddingBottom: 28,
   },
+  exerciseList: {
+    flex: 1,
+  },
+  exerciseListContent: {
+    paddingBottom: 120,
+  },
   header: {
     marginBottom: 16,
   },

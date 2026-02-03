@@ -1,0 +1,314 @@
+{
+  "program_name": "ShakyShaky_UpperBias_4Day_v3",
+  "duration_weeks": 4,
+  "global_rules": [
+    "Pullups: Daily warm-up practice.",
+    "No failure on compound lifts. Leave 1-2 reps in reserve.",
+    "Progression: Add reps first, then load."
+  ],
+  "schedule_overview": "Push - Pull - Rest - Legs - Upper - Rest - Rest",
+  "goals": {
+    "Monday": "Chest Strength + Delts",
+    "Tuesday": "Back Strength + Traps",
+    "Thursday": "Legs (Maintenance)",
+    "Friday": "Upper Body Volume (Chest + Back + Delts + Arms)"
+  },
+  "weeks": [{ "week": 1 }, { "week": 2 }, { "week": 3 }, { "week": 4 }],
+  "workouts": [
+    {
+      "day": "Monday",
+      "type": "Push A (Chest Strength)",
+      "exercises": [
+        {
+          "name": "Barbell Bench Press",
+          "sets": 3,
+          "target_reps": "5-8",
+          "target_rpe": "7-9",
+          "note": "PRIMARY LIFT. Rest 3 mins.",
+          "set_logs": [
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null }
+          ],
+          "last_workout": [
+            { "weight": 80, "reps": 7, "rpe": 8 },
+            { "weight": 82.5, "reps": 6, "rpe": 8.5 },
+            { "weight": 85, "reps": 5, "rpe": 9 }
+          ],
+          "suggested": [
+            { "weight": 82.5, "reps": 6 },
+            { "weight": 85, "reps": 5 },
+            { "weight": 87.5, "reps": 5 }
+          ]
+        },
+        {
+          "name": "Seated Dumbbell Shoulder Press",
+          "sets": 3,
+          "target_reps": "8-10",
+          "target_rpe": "7-8",
+          "note": "Moderate load.",
+          "set_logs": [
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null }
+          ]
+        },
+        {
+          "name": "Lateral Raises (Cable or DB)",
+          "sets": 4,
+          "target_reps": "12-15",
+          "target_rpe": "8-9",
+          "note": "HIGH PRIORITY.",
+          "set_logs": [
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null }
+          ]
+        },
+        {
+          "name": "Overhead Tricep Extension",
+          "sets": 3,
+          "target_reps": "10-12",
+          "target_rpe": "8-9",
+          "note": "Long head focus.",
+          "set_logs": [
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null }
+          ]
+        },
+        {
+          "name": "Tricep Pushdowns",
+          "sets": 3,
+          "target_reps": "12-15",
+          "target_rpe": "8-9",
+          "note": "Clean reps only.",
+          "set_logs": [
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null }
+          ]
+        }
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "type": "Pull A (Back Strength + Traps)",
+      "exercises": [
+        {
+          "name": "Lat Pulldown (Neutral or Slightly Wide)",
+          "sets": 4,
+          "target_reps": "6-10",
+          "target_rpe": "7-9",
+          "note": "PRIMARY LIFT. Progressive overload weekly.",
+          "set_logs": [
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null }
+          ]
+        },
+        {
+          "name": "Chest-Supported Row",
+          "sets": 3,
+          "target_reps": "8-10",
+          "target_rpe": "7-8",
+          "note": "Heavy horizontal pull.",
+          "set_logs": [
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null }
+          ]
+        },
+        {
+          "name": "Dumbbell or Barbell Shrugs",
+          "sets": 3,
+          "target_reps": "10-12",
+          "target_rpe": "8-9",
+          "note": "2-sec hold at top.",
+          "set_logs": [
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null }
+          ]
+        },
+        {
+          "name": "Face Pulls",
+          "sets": 2,
+          "target_reps": "15-20",
+          "target_rpe": "7-8",
+          "note": "Shoulder health.",
+          "set_logs": [
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null }
+          ]
+        },
+        {
+          "name": "Preacher Curls",
+          "sets": 3,
+          "target_reps": "8-10",
+          "target_rpe": "8-9",
+          "note": "Stretch.",
+          "set_logs": [
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null }
+          ]
+        },
+        {
+          "name": "Hammer Curls",
+          "sets": 3,
+          "target_reps": "8-10",
+          "target_rpe": "8-9",
+          "note": "Thickness.",
+          "set_logs": [
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null }
+          ]
+        }
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "type": "Rest",
+      "notes": "Active recovery.",
+      "exercises": []
+    },
+    {
+      "day": "Thursday",
+      "type": "Legs (Maintenance)",
+      "exercises": [
+        {
+          "name": "Barbell Squats",
+          "sets": 3,
+          "target_reps": "8-10",
+          "target_rpe": "7-9",
+          "note": "Moderate load. No grinders.",
+          "set_logs": [
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null }
+          ]
+        },
+        {
+          "name": "Bulgarian Split Squats",
+          "sets": 3,
+          "target_reps": "8-10 per leg",
+          "target_rpe": "7-9",
+          "note": "Stability.",
+          "set_logs": [
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null }
+          ]
+        },
+        {
+          "name": "Seated Leg Curls",
+          "sets": 3,
+          "target_reps": "12-15",
+          "target_rpe": "8-9",
+          "note": "Hamstrings.",
+          "set_logs": [
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null }
+          ]
+        },
+        {
+          "name": "Standing Calf Raises",
+          "sets": 3,
+          "target_reps": "15-20",
+          "target_rpe": "8-9",
+          "note": "Controlled.",
+          "set_logs": [
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null }
+          ]
+        }
+      ]
+    },
+    {
+      "day": "Friday",
+      "type": "Upper (Volume Bias)",
+      "exercises": [
+        {
+          "name": "Incline Dumbbell Press",
+          "sets": 3,
+          "target_reps": "10-12",
+          "target_rpe": "7-9",
+          "note": "Upper chest volume.",
+          "set_logs": [
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null }
+          ]
+        },
+        {
+          "name": "Lat Pulldown (Wide or Neutral)",
+          "sets": 3,
+          "target_reps": "12-15",
+          "target_rpe": "7-9",
+          "note": "Stretch + pump.",
+          "set_logs": [
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null }
+          ]
+        },
+        {
+          "name": "Seated Cable Row",
+          "sets": 3,
+          "target_reps": "12-15",
+          "target_rpe": "7-9",
+          "note": "Constant tension.",
+          "set_logs": [
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null }
+          ]
+        },
+        {
+          "name": "Lateral Raises (Cable or DB)",
+          "sets": 4,
+          "target_reps": "15-20",
+          "target_rpe": "8-9",
+          "note": "Metabolic stress.",
+          "set_logs": [
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null }
+          ]
+        },
+        {
+          "name": "Superset: Cable Curls + Rope Pushdowns",
+          "sets": 3,
+          "target_reps": "12-15 each",
+          "target_rpe": "8-9",
+          "note": "Short rest.",
+          "set_logs": [
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null },
+            { "weight": null, "reps": null, "rpe": null }
+          ]
+        }
+      ]
+    },
+    {
+      "day": "Saturday",
+      "type": "Rest",
+      "notes": "Walking / recovery.",
+      "exercises": []
+    },
+    {
+      "day": "Sunday",
+      "type": "Rest",
+      "notes": "Full reset.",
+      "exercises": []
+    }
+  ],
+  "rpe_scale": [6, 7, 8, 9, 10]
+}
